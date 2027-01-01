@@ -91,6 +91,17 @@ The resulting items in the SharePoint "Service cases" list:
 
 In a pay-as-you-go environment, each run of a premium flow also costs $0.60. The alternative is Power Automate Premium at $15 per user per month (annual commitment). Which option is cheaper depends on email volume.
 
+## Design decisions
+
+- **The model classifies, the rules route.** The AI only extracts facts from the email; the flow's own conditions decide what happens next.
+- **A person approves anything that goes to a customer.** Service case emails are sent only after an approval.
+- **The AI step has no tools or actions.** It receives text and returns JSON, which is validated before use.
+- **Standard connectors everywhere except the AI step,** so flows 2 and 3 work without extra licences.
+
+## Licensing and cost
+
+*As of December 2026.* Since 1 November 2026, AI Builder actions in Power Automate need **Power Automate Premium** and consume **Copilot Credits**; new licences no longer include AI Builder credits. The prompt can be built and tested in the prompt builder for free (the test shown above used 0.2 Copilot credits), but live runs of flow 1 fail with "Missing Copilot Credit or AI Builder credit capacity".
+
 ## Security and data protection
 
 - **Prompt injection.** The customer email is passed to the model as data. Planned hardening: wrap the email in `<email> … </email>` delimiters and instruct the model never to follow instructions inside it (documented at the end of [`prompts/quote-extraction.txt`](prompts/quote-extraction.txt)). Because the AI step has no tools and the rules do the routing, a successful injection could at most produce wrong field values, which a person sees before anything reaches a customer.

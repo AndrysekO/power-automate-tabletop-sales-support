@@ -73,6 +73,10 @@ The approval request for a refund, with the case details formatted in Markdown:
 
 <img src="docs/screenshots/approval-email.png" alt="Approval request for a refund of Everdell with a defective component, with Approve and Reject buttons" width="560">
 
+What the customer receives after the refund is approved. The Switch picks the refund email instead of the replacement one:
+
+![Customer email confirming that a refund for Everdell has been approved and will go to the original payment method](docs/screenshots/customer-email-refund.png)
+
 The resulting items in the SharePoint "Service cases" list:
 
 ![SharePoint Service cases list with three test cases: order number, product, problem type, description and requested action](docs/screenshots/service-cases.png)

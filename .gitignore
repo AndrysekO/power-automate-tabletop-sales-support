@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Never commit the original, unredacted solution export
+*_original*
+*unredacted*
+solution/*.zip
+!solution/AndrysekTabletopSalesSupport_redacted.zip
+
+# Editor and temp files
+.vscode/
+.idea/
+*.tmp
+*~

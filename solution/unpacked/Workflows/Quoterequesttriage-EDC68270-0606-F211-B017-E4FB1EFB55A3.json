@@ -1,0 +1,180 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedoffice365_a2ae6"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_conversionservice": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedconversionservice_6a69d"
+        },
+        "api": {
+          "name": "shared_conversionservice"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_06ba0"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsharepointonline_8cad0"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_new_email_arrives_(V3)": {
+          "splitOn": "@triggerOutputs()?['body/value']",
+          "metadata": {
+            "Id::<INBOX-FOLDER-ID>": "Inbox"
+          },
+          "type": "OpenApiConnectionNotification",
+          "inputs": {
+            "parameters": {
+              "folderPath": "Id::<INBOX-FOLDER-ID>"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "OnNewEmailV3"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": []
+        }
+      },
+      "actions": {
+        "Html_to_text": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "Content": "<p class=\"editor-paragraph\">@{triggerOutputs()?['body/body']}</p>"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_conversionservice",
+              "connectionName": "shared_conversionservice",
+              "operationId": "HtmlToText"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Run_a_prompt": {
+          "runAfter": {
+            "Html_to_text": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "flowSystemMetadata": {
+              "portalOperationId": "aibuilderpredict_customprompt",
+              "portalOperationGroup": "aibuilder",
+              "portalOperationApiDisplayNameOverride": "AI Builder",
+              "portalOperationIconOverride": "https://content.powerapps.com/resource/makerx/static/pauto/images/designeroperations/aibuilderIcon2026.8e878397.png",
+              "portalOperationBrandColorOverride": "#0A76C4",
+              "portalOperationApiTierOverride": "Standard"
+            }
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "recordId": "17a57e04-0005-494d-8f76-be3c47660b7e",
+              "item/requestv2/Subject": "@triggerOutputs()?['body/subject']",
+              "item/requestv2/Body": "@body('Html_to_text')",
+              "item/requestv2/Today": "@formatDateTime(utcNow(), 'yyyy-MM-dd')",
+              "item/source": "{\"consumptionSource\":\"PowerAutomate\",\"partnerSource\":\"AIBuilder\",\"consumptionSourceVersion\":\"Flow\",\"partnerSourceVersion\":\"bb927cf8-08b4-49a0-8f8b-a14e5fff2b49\"}"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "aibuilderpredict_customprompt"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Create_item": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://contoso.sharepoint.com/sites/SalesSupport",
+                  "table": "<QUOTE-REQUESTS-LIST-ID>",
+                  "item/Title": "@triggerOutputs()?['body/subject']",
+                  "item/Senderemail": "@triggerOutputs()?['body/from']",
+                  "item/Customertype/Value": "@outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/customer_type']",
+                  "item/Country": "@outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/country']",
+                  "item/Agegroup": "@outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/products']",
+                  "item/Budget": "@outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/budget']",
+                  "item/Currency": "@outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/currency']",
+                  "item/Deadline": "@if(empty(outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/deadline']), null, outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/deadline'])",
+                  "item/Missinginfo": "@join(outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/missing_info'], ', ')",
+                  "item/Status/Value": "@if(empty(outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/missing_info']), 'Ready for quote', 'Waiting for customer')",
+                  "item/Quantity": "@outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/quantity']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PostItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_prompt": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {}
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Run_a_prompt')?['body/responsev2/predictionOutput/structuredOutput/is_quote_request']",
+                  "@true"
+                ]
+              }
+            ]
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

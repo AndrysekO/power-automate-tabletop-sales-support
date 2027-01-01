@@ -1,0 +1,209 @@
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26121.138" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26121.00138">
+  <Entities></Entities>
+  <Roles></Roles>
+  <Workflows>
+    <Workflow WorkflowId="{f2593c84-12fa-f111-a2d0-e4fb1efb55a3}" Name="Daily follow up digest">
+      <JsonFileName>/Workflows/Dailyfollowupdigest-F2593C84-12FA-F111-A2D0-E4FB1EFB55A3.json</JsonFileName>
+      <Type>1</Type>
+      <Subprocess>0</Subprocess>
+      <Category>5</Category>
+      <Mode>0</Mode>
+      <Scope>4</Scope>
+      <OnDemand>0</OnDemand>
+      <TriggerOnCreate>0</TriggerOnCreate>
+      <TriggerOnDelete>0</TriggerOnDelete>
+      <AsyncAutodelete>0</AsyncAutodelete>
+      <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+      <StateCode>1</StateCode>
+      <StatusCode>2</StatusCode>
+      <RunAs>1</RunAs>
+      <IsTransacted>1</IsTransacted>
+      <IntroducedVersion>1.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <BusinessProcessType>0</BusinessProcessType>
+      <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+      <ModernFlowType>0</ModernFlowType>
+      <PrimaryEntity>none</PrimaryEntity>
+      <LocalizedNames>
+        <LocalizedName languagecode="1033" description="Daily follow up digest" />
+      </LocalizedNames>
+    </Workflow>
+    <Workflow WorkflowId="{f8b9a04d-8c05-f211-b017-e4fb1efb55a3}" Name="Service case approval">
+      <JsonFileName>/Workflows/Servicecaseapproval-F8B9A04D-8C05-F211-B017-E4FB1EFB55A3.json</JsonFileName>
+      <Type>1</Type>
+      <Subprocess>0</Subprocess>
+      <Category>5</Category>
+      <Mode>0</Mode>
+      <Scope>4</Scope>
+      <OnDemand>0</OnDemand>
+      <TriggerOnCreate>0</TriggerOnCreate>
+      <TriggerOnDelete>0</TriggerOnDelete>
+      <AsyncAutodelete>0</AsyncAutodelete>
+      <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+      <StateCode>1</StateCode>
+      <StatusCode>2</StatusCode>
+      <RunAs>1</RunAs>
+      <IsTransacted>1</IsTransacted>
+      <IntroducedVersion>1.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <BusinessProcessType>0</BusinessProcessType>
+      <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+      <ModernFlowType>0</ModernFlowType>
+      <PrimaryEntity>none</PrimaryEntity>
+      <LocalizedNames>
+        <LocalizedName languagecode="1033" description="Service case approval" />
+      </LocalizedNames>
+    </Workflow>
+    <Workflow WorkflowId="{edc68270-0606-f211-b017-e4fb1efb55a3}" Name="Quote request triage">
+      <JsonFileName>/Workflows/Quoterequesttriage-EDC68270-0606-F211-B017-E4FB1EFB55A3.json</JsonFileName>
+      <Type>1</Type>
+      <Subprocess>0</Subprocess>
+      <Category>5</Category>
+      <Mode>0</Mode>
+      <Scope>4</Scope>
+      <OnDemand>0</OnDemand>
+      <TriggerOnCreate>0</TriggerOnCreate>
+      <TriggerOnDelete>0</TriggerOnDelete>
+      <AsyncAutodelete>0</AsyncAutodelete>
+      <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+      <StateCode>0</StateCode>
+      <StatusCode>1</StatusCode>
+      <RunAs>1</RunAs>
+      <IsTransacted>1</IsTransacted>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <BusinessProcessType>0</BusinessProcessType>
+      <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+      <ModernFlowType>0</ModernFlowType>
+      <PrimaryEntity>none</PrimaryEntity>
+      <LocalizedNames>
+        <LocalizedName languagecode="1033" description="Quote request triage" />
+      </LocalizedNames>
+    </Workflow>
+  </Workflows>
+  <FieldSecurityProfiles></FieldSecurityProfiles>
+  <Templates />
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <CustomControls />
+  <EntityDataProviders />
+  <AIModels>
+    <AIModel>
+      <msdyn_aimodelid>{17a57e04-0005-494d-8f76-be3c47660b7e}</msdyn_aimodelid>
+      <msdyn_name>Quote request extraction</msdyn_name>
+      <msdyn_templateid>{edfdb190-3791-45d8-9a6c-8f90a37c278a}</msdyn_templateid>
+      <statecode>1</statecode>
+      <statuscode>1</statuscode>
+      <IsCustomizable>1</IsCustomizable>
+      <msdyn_activerunconfigurationid>{75ec58f9-f4e5-4bee-957d-12d4955c7a8e}</msdyn_activerunconfigurationid>
+      <AIConfigurations>
+        <AIConfiguration>
+          <msdyn_aiconfigurationid>{75ec58f9-f4e5-4bee-957d-12d4955c7a8e}</msdyn_aiconfigurationid>
+          <msdyn_customconfiguration>{"version":"GptDynamicPrompt-2","prompt":[{"type":"literal","text":"  \nYou extract details from customer emails sent to the Sales Support team of Andrysek Tabletop, a board game distributor.\n\nToday's date: "},{"type":"inputVariable","id":"Today"},{"type":"literal","text":" \nEmail subject: "},{"type":"inputVariable","id":"Subject"},{"type":"literal","text":" \nEmail body: "},{"type":"inputVariable","id":"Body"},{"type":"literal","text":" \n\nReturn ONLY a JSON object, with no code fences and no extra text, in this exact shape:\n{\n  \"is_quote_request\": true or false,\n  \"customer_type\": \"Retailer\" | \"Café\" | \"Corporate\" | \"Library/School\" | \"Event\" | \"Other\",\n  \"country\": string or null,\n  \"products\": string or null,\n  \"quantity\": number or null,\n  \"budget\": number or null,\n  \"currency\": \"EUR\" | \"GBP\" | \"USD\" | \"CZK\" | other ISO code | null,\n  \"deadline\": \"YYYY-MM-DD\" or null,\n  \"missing_info\": array of strings,\n  \"notes\": short string\n}\n\nRules:\n- Never guess. If a detail is not stated in the email, use null and add it to missing_info.\n- The details that must be present for a quote are: products, quantity, budget, deadline. Use these exact names in missing_info: \"Products/quantity\", \"Budget\", \"Deadline\".\n- If the budget is a range, use the midpoint and add \"Exact budget (range given)\" to missing_info.\n- If the deadline is relative (e.g. \"before Easter\"), estimate a date from today's date and add \"Exact deadline (relative)\" to missing_info.\n- If quantity is described in words (\"a couple dozen\"), convert it to a number.\n- If the email is not asking for a quote (e.g. a complaint or support request), set is_quote_request to false and leave the other fields null.\n- Country: write the full English country name.\nIf the editor lets you set Output → JSON, choose it. Test it once in the editor with Email 1 pasted into the inputs, then Save.\nBack in the flow, fill in the inputs:\nSubject: trigger Subject\nBody: output of Html to text\nToday: Expression → formatDateTime(utcNow(),'yyyy-MM-dd') /"}],"definitions":{"inputs":[{"id":"Today","text":"Today","type":"text","quickTestValue":"2026-12-16"},{"id":"Subject","text":"Subject","type":"text","quickTestValue":"Restock best sellers"},{"id":"Body","text":"Body","type":"text","quickTestValue":"Hello Andrysek Tabletop team,\n\nWe are a board game shop in Utrecht and would like a quote for the following:\n\n24 × Catan\n12 × Ticket to Ride: Europe\n\nOur budget for this order is €1,500. We need the delivery by 15 February 2027.\n\nKind regards, Bram Hendriks De Dobbelsteen, Utrecht, the Netherlands"}],"formulas":[],"data":[],"output":{"formats":["json"],"jsonSchema":{"type":"object","properties":{"is_quote_request":{"type":"boolean"},"customer_type":{"type":"string"},"country":{"type":"string"},"products":{"type":"string"},"quantity":{"type":"number"},"budget":{"type":"number"},"currency":{"type":"string"},"deadline":{"type":"string"},"missing_info":{"type":"array"},"notes":{"type":"string"}}},"jsonExamples":[{"is_quote_request":true,"customer_type":"Retailer","country":"Netherlands","products":"24 × Catan; 12 × Ticket to Ride: Europe","quantity":36,"budget":1500,"currency":"EUR","deadline":"2027-02-15","missing_info":[],"notes":"Board game shop in Utrecht requesting a restock quote."}]}},"modelParameters":{"modelType":"gpt-6-luna","gptParameters":{"temperature":1}},"settings":{"recordRetrievalLimit":30,"shouldPreserveRecordLinks":null,"runtime":null},"code":"","signature":""}</msdyn_customconfiguration>
+          <msdyn_majoriterationnumber>4</msdyn_majoriterationnumber>
+          <msdyn_minoriterationnumber>0</msdyn_minoriterationnumber>
+          <msdyn_name>17a57e04-0005-494d-8f76-be3c47660b7e_12/17/2026 11:49:53 AM</msdyn_name>
+          <msdyn_modelrundataspecification>H4sIAAAAAAAACpVTTU/DMAz9K8jnXpAQh942YBIXJq0V1yprvBHUJl3iCKZp/520WcsgRio9RX4febbTExQd1itjW0GvaJ0yGvLbDJ5152ljDD1pUnSE/ASPynWNOL6IFiEHyGBBZNXWE7oeLo0UDC+WM1h3FLxFA/lONA4zKI9djxfBQ+/hnEHht+9YU2oxAnNMlkYyIYbqHLmQUkXOg9GEn0yaRUK5Nibrv32XwuH93eh+Dv5rT/+dK5+ijBcnDeyUVu5tg8L1i/ytWg3ozQVm5C7kr8lblDHpsNhIWo9LmJ1cuergDWFl8eDRMV0kjClS+WHiUAukPljtHZkWbUUD/tvoJ8w0VhuvyTKpR4DRdNbIMA2XiiaEUR28+GNAEzKpwiKaXrP1ch/6TBSXesKvvbWoa66dEWGSSRSyUZoZ34QwqlY5F46V0jtz9RwW1g7/9dzXMDx/HXbNjDOWk7vj9wXarosYogQAAA==</msdyn_modelrundataspecification>
+          <msdyn_type>190690001</msdyn_type>
+          <msdyn_aimodelid>{17a57e04-0005-494d-8f76-be3c47660b7e}</msdyn_aimodelid>
+          <msdyn_trainedmodelaiconfigurationpareid>{2a670cb8-51f9-f111-a2d0-e4fb1efb55a3}</msdyn_trainedmodelaiconfigurationpareid>
+          <statecode>2</statecode>
+          <statuscode>7</statuscode>
+          <IsCustomizable>1</IsCustomizable>
+          <msdyn_templateversion>1</msdyn_templateversion>
+        </AIConfiguration>
+        <AIConfiguration>
+          <msdyn_aiconfigurationid>{2a670cb8-51f9-f111-a2d0-e4fb1efb55a3}</msdyn_aiconfigurationid>
+          <msdyn_majoriterationnumber>1</msdyn_majoriterationnumber>
+          <msdyn_minoriterationnumber>0</msdyn_minoriterationnumber>
+          <msdyn_modeldata>ec7ca2e8-58b2-4d5c-9587-4cc2e4079084</msdyn_modeldata>
+          <msdyn_name>17a57e04-0005-494d-8f76-be3c47660b7e_Training_12/16/2026 1:08:02 PM</msdyn_name>
+          <msdyn_modelrundataspecification>
+        {
+          "schemaVersion": 2,
+          "input": {},
+          "output": {}
+        }
+      </msdyn_modelrundataspecification>
+          <msdyn_type>190690000</msdyn_type>
+          <msdyn_aimodelid>{17a57e04-0005-494d-8f76-be3c47660b7e}</msdyn_aimodelid>
+          <statecode>2</statecode>
+          <statuscode>6</statuscode>
+          <IsCustomizable>1</IsCustomizable>
+          <msdyn_templateversion>1</msdyn_templateversion>
+        </AIConfiguration>
+      </AIConfigurations>
+    </AIModel>
+  </AIModels>
+  <connectionreferences>
+    <connectionreference connectionreferencelogicalname="new_sharedapprovals_87833">
+      <connectionreferencedisplayname>Standard approvals</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_approvals</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="new_sharedcommondataserviceforapps_06ba0">
+      <connectionreferencedisplayname>Microsoft Dataverse AndrysekTabletopSalesSupport-06ba0</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="new_sharedconversionservice_6a69d">
+      <connectionreferencedisplayname>Content Conversion AndrysekTabletopSalesSupport-6a69d</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_conversionservice</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="new_sharedmicrosoftforms_377bd">
+      <connectionreferencedisplayname>Microsoft Forms</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_microsoftforms</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="new_sharedoffice365_2cfc3">
+      <connectionreferencedisplayname>Office 365 Outlook</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="new_sharedoffice365_a2ae6">
+      <connectionreferencedisplayname>Office 365 Outlook AndrysekTabletopSalesSupport-a2ae6</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="new_sharedsharepointonline_8cad0">
+      <connectionreferencedisplayname>SharePoint AndrysekTabletopSalesSupport-8cad0</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_sharepointonline</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="new_sharedsharepointonline_d547f">
+      <connectionreferencedisplayname>SharePoint</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_sharepointonline</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+  </connectionreferences>
+  <Languages>
+    <Language>1033</Language>
+  </Languages>
+</ImportExportXml>
